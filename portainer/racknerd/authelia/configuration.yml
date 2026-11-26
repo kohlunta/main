@@ -79,6 +79,7 @@ identity_providers:
         client_name: Portainer (Argaceve)
         client_secret: '$pbkdf2-sha512$310000$FsP8Lg5AuIxdYKLRg2HyCQ$9ohlvCkvDSoNMTUFuszQVV7m5jJjy7qhIrl8nn0LNsTSzdsyW3DesOsAbRJeQNGAF360B9pqRymgMRkYcqKyWQ'
         public: false
+        consent_mode: 'implicit'
         authorization_policy: two_factor
         redirect_uris:
           - https://port.argaceve.com/
@@ -102,6 +103,7 @@ identity_providers:
         client_name: Portainer (Arkasri)
         client_secret: '$pbkdf2-sha512$310000$FsP8Lg5AuIxdYKLRg2HyCQ$9ohlvCkvDSoNMTUFuszQVV7m5jJjy7qhIrl8nn0LNsTSzdsyW3DesOsAbRJeQNGAF360B9pqRymgMRkYcqKyWQ'
         public: false
+        consent_mode: 'implicit'
         authorization_policy: two_factor
         redirect_uris:
           - https://port.arkasri.com/
