@@ -1,10 +1,11 @@
 server_url: https://hs.argaceve.com
 listen_addr: 0.0.0.0:8088
 metrics_listen_addr: 127.0.0.1:9099
-grpc_listen_addr: 0.0.0.0:50443
-grpc_allow_insecure: true
 
-private_key_path: /var/lib/headscale/private.key
+# Remote CLI (gRPC): only reachable from inside the container now
+grpc_listen_addr: 127.0.0.1:50443
+grpc_allow_insecure: false
+
 noise:
   private_key_path: /var/lib/headscale/noise_private.key
 
@@ -18,7 +19,7 @@ derp:
   urls:
     - https://controlplane.tailscale.com/derpmap/default
   auto_update_enabled: true
-  update_frequency: 24h
+  update_frequency: 3h
 
 disable_check_updates: false
 ephemeral_node_inactivity_timeout: 30m
@@ -34,6 +35,10 @@ log:
 dns:
   magic_dns: true
   base_domain: tailnet.argaceve.com
+  nameservers:
+    global:
+      - 1.1.1.1
+      - 9.9.9.9
 
 unix_socket: /var/run/headscale/headscale.sock
 unix_socket_permission: "0770"
