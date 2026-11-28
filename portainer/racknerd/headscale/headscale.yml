@@ -1,18 +1,18 @@
 version: "3.8"
 services:
   headscale:
-    image: headscale/headscale:0.23.0
+    image: headscale/headscale:0.29.8
     container_name: headscale
     restart: unless-stopped
     command: serve
+    labels:
+      - "com.centurylinklabs.watchtower.monitor-only=true"
     volumes:
       - /containers/headscale/config:/etc/headscale
       - /containers/headscale/data:/var/lib/headscale
-    ports:
-      - "8088:8088"
-      - "50443:50443"
     networks:
       - headscale-net
+      - proxy
 
   headscale-ui:
     image: ghcr.io/gurucomputing/headscale-ui:latest
@@ -20,11 +20,12 @@ services:
     restart: unless-stopped
     environment:
       - TZ=America/Los_Angeles
-    ports:
-      - "8089:8080"
     networks:
       - headscale-net
+      - proxy
 
 networks:
   headscale-net:
     driver: bridge
+  proxy:
+    external: true

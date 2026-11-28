@@ -48,11 +48,11 @@ services:
     networks:
       - proxy
       
+    # Web UI is served only through Traefik at https://unifi.argaceve.com (proxy network, port 443).
+    # Only the ports UniFi devices need to reach this server are published.
     ports:
-      - "11443:443"        # UniFi OS web UI/API
-      - "8080:8080"        # Device communication (required)
-      - "3478:3478/udp"    # STUN / adoption (required)
-      - "10003:10003/udp"  # Device discovery (required)
+      - "8080:8080"        # Device communication (inform) - required
+      - "3478:3478/udp"    # STUN - required
 
     restart: unless-stopped
     # systemd needs SIGRTMIN+3 for clean shutdown

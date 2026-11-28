@@ -8,10 +8,17 @@ services:
       - proxy
     environment:
       - TZ=America/Los_Angeles
+      - AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE=/run/secrets/smtp_password
+    secrets:
+      - smtp_password
+    expose:
+      - "9091"
     restart: unless-stopped
-    ports:
-      - "9091:9091"
 
 networks:
   proxy:
     external: true
+
+secrets:
+  smtp_password:
+    file: /containers/authelia/secrets/smtp_password.txt

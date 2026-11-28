@@ -83,7 +83,7 @@ http:
     portainer:
       loadBalancer:
         servers:
-          - url: "https://23.95.205.205:9443"
+          - url: "https://portainer:9443"
         passHostHeader: true
 
     #VAULTWARDEN
