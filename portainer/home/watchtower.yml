@@ -14,6 +14,10 @@ services:
     environment:
       - WATCHTOWER_CLEANUP=true
       - WATCHTOWER_INCLUDE_RESTARTING=true
+      - TZ=America/Los_Angeles
+      # Email notifications: the full smtp:// address is in the stack's environment variables
+      - WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL}
+      - WATCHTOWER_NOTIFICATION_TITLE_TAG=arkasri
     command: --schedule "0 0 3 * * 0"
       
 networks:

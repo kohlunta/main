@@ -12,14 +12,17 @@ services:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
     networks:
-      - shared_network
+      shared_network:
+        ipv4_address: 10.10.0.8
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - PUID=1000
+      - PGID=1000
       - UMASK=002
       - TZ=America/Los_Angeles
     volumes:
       - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/bazarr/config:/config
       - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/bazarr/data:/data
+      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia:/media   # library access for subtitles (map /data/ -> /media/ in Bazarr)
     ports:
       - 6767:6767
+    restart: unless-stopped

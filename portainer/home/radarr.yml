@@ -19,11 +19,10 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=America/Los_Angeles
-      - UMASK_SET=022 #optional
+      - UMASK=002
     volumes:
       - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/radarr/config:/config
-      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia/1-Movies:/movies
-      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/downloads:/downloads
+      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia:/data   # one mount for library + downloads (hardlinks)
     ports:
       - 7878:7878
     restart: unless-stopped
