@@ -161,15 +161,11 @@ access_control:
     # Set Proxmox to bypass forwardAuth so Proxmox handles auth via OIDC
     - domain: "proxmox.arkasri.com"
       policy: bypass
-    # UniFi protected by Authelia ForwardAuth
-    #- domain: "unifi.argaceve.com"
-    #  policy: two_factor
-    # OMV protected by Authelia ForwardAuth
-    #- domain: "omv.arkasri.com"
-    #  policy: two_factor
+    - domain: "traefikmon.argaceve.com"
+      policy: two_factor
 
 session:
-  secret: "7249e9ab34473ca9ba77494c89b1e5105c7c501f7ed2e3d0faa9d4c591a1c2bd"
+  secret: "f3b8712298a8b3013ca770afbae113fcd7088b1026eaec6e9cf9a30b5714c435"
   cookies:
     - domain: argaceve.com
       authelia_url: "https://authelia.argaceve.com"
