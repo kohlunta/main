@@ -23,7 +23,6 @@ services:
       - 8080:8080     # qBittorrent Web UI port (mapped here instead of qbittorrent)
       - 6881:6881     # qBittorrent torrenting port
       - 6881:6881/udp
-      - 8888:8888     # HTTP proxy
       - 9696:9696     # Prowlarr
       - 8191:8191     # FlareSolverr
       - 6789:6789     # Nzbget
@@ -35,8 +34,14 @@ services:
       - WIREGUARD_ADDRESSES=${WIREGUARD_ADDRESSES}
       - WIREGUARD_MTU=1280
       - HTTPPROXY=on
+      - HTTPPROXY_USER=${HTTPPROXY_USER}
+      - HTTPPROXY_PASSWORD=${HTTPPROXY_PASSWORD}
       - HTTPPROXY_LOG=off
+      - FIREWALL_OUTBOUND_SUBNETS=10.10.1.0/24
       - TZ=America/Los_Angeles
+      # Use ProtonVPN's own DNS (DoT to Cloudflare was being reset)
+      - DNS_UPSTREAM_RESOLVER_TYPE=plain
+      - DNS_UPSTREAM_PLAIN_ADDRESSES=10.2.0.1:53
     volumes:
       - gluetun_data:/gluetun
     restart: unless-stopped
@@ -59,7 +64,7 @@ services:
       - TZ=America/Los_Angeles
     volumes:
       - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/nzbget/config:/config
-      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/downloads:/downloads
+      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia:/data
     restart: unless-stopped
 
   # ============================================================
@@ -81,7 +86,7 @@ services:
       - WEBUI_PORT=8080
     volumes:
       - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/qbittorrent/config:/config
-      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/downloads:/downloads
+      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia:/data
     restart: unless-stopped
 
   # ============================================================
