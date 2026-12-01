@@ -6,3 +6,5 @@ users:
     email: aarkanit@argaceve.com
     groups:
       - admins
+      - jellyfin-users
+      - jellyfin-admins

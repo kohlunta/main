@@ -74,6 +74,10 @@ identity_providers:
             uKIf27CewPeZM8nM3LC6aS+U+VeJE6m6kXO9WChei0J9tvJid1G3LymItKUWbLqA
             oKgjukTFjoRrWnCsymX6PsFjT7ufEw==
             -----END PRIVATE KEY-----
+
+    claims_policies:                 # ← NEW: same indent as jwks / clients
+      jellyfin:
+        id_token: ['groups', 'preferred_username', 'email', 'name']
     clients:
       - client_id: portainer-argaceve
         client_name: Portainer (Argaceve)
@@ -127,6 +131,7 @@ identity_providers:
         client_name: Proxmox VE
         client_secret: '$pbkdf2-sha512$310000$GiJfgrFFBRWmvSPPM9dKrg$i6k8qk6gaVq8hstYnjVt65WIGFzOG87JT9DBGdOK2qjqE4ZPKD3D/oSUkNQSvCHwH6ZD8wZ2Q8C5N845SY8WDg' # Replace with your PBKDF2 hashed secret
         public: false
+        consent_mode: 'implicit'
         authorization_policy: two_factor
         redirect_uris:
           - https://proxmox.arkasri.com
@@ -144,6 +149,22 @@ identity_providers:
           - query
           - fragment
         token_endpoint_auth_method: client_secret_basic
+        userinfo_signed_response_alg: none
+
+      - client_id: 'jellyfin'
+        client_name: 'Jellyfin'
+        client_secret: '$pbkdf2-sha512$310000$H.3s928iJ9ZMe0nztXoTFw$y/pb.xFPUxszIgtzpHzPIRqm.o4YQM/2w2xNTa07RZEvN9GMNrl7E3j/iqPgYPrtIy8jB.wAAXry09x8kXk5lw'   # the digest
+        public: false
+        consent_mode: 'implicit'
+        authorization_policy: 'two_factor'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris:
+          - 'https://multimedia.arkasri.com/sso/OID/redirect/authelia'
+        scopes: ['openid', 'profile', 'groups']
+        response_types: ['code']
+        grant_types: ['authorization_code']
+        token_endpoint_auth_method: 'client_secret_post'
         userinfo_signed_response_alg: none
 
 authentication_backend:
