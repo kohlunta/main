@@ -78,6 +78,8 @@ identity_providers:
     claims_policies:                 # ← NEW: same indent as jwks / clients
       jellyfin:
         id_token: ['groups', 'preferred_username', 'email', 'name']
+      cloudflare:
+        id_token: ['email', 'email_verified', 'name', 'preferred_username', 'groups']
     clients:
       - client_id: portainer-argaceve
         client_name: Portainer (Argaceve)
@@ -166,6 +168,18 @@ identity_providers:
         grant_types: ['authorization_code']
         token_endpoint_auth_method: 'client_secret_post'
         userinfo_signed_response_alg: none
+
+      - client_id: 'cloudflare-access'
+        client_name: 'Cloudflare Access'
+        client_secret: '$pbkdf2-sha512$310000$z8UJofZ4ihzAPU8Cshg84g$MzbOQrQGA2KSF5aPJxqnuluR5QwbJiDrq8xhh9qd4cpcz1LxeoTCAR5KKV7HzvG3LTe6DeL0q0x04JZxsEqHuQ'
+        public: false
+        consent_mode: 'implicit'
+        authorization_policy: 'two_factor'
+        redirect_uris:
+          - 'https://holy-dawn-0096.cloudflareaccess.com/cdn-cgi/access/callback'
+        scopes: ['openid', 'profile', 'email', 'groups']
+        token_endpoint_auth_method: 'client_secret_basic'
+        claims_policy: 'cloudflare'
 
 authentication_backend:
   file:
