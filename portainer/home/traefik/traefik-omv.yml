@@ -1,6 +1,13 @@
 version: '3'
 
 services:
+  # ============================================================
+  # TRAEFIK — Reverse Proxy and HTTPS Gateway
+  # Listens on ports 80 and 443 and uses the external proxy network.
+  # Loads its configuration and certificate storage from the host;
+  # Cloudflare DNS credentials are supplied through an environment
+  # variable for certificate validation. The dashboard uses basic auth.
+  # ============================================================
   traefik:
     image: traefik:v3.7.10
     container_name: traefik

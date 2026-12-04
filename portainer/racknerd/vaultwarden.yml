@@ -1,4 +1,10 @@
 services:
+  # ============================================================
+  # VAULTWARDEN — Password Manager
+  # Hosts the password vault on the external proxy network, with
+  # persistent data stored on the host. New signups are disabled.
+  # SMTP credentials are supplied through environment variables.
+  # ============================================================
   vaultwarden:
     image: vaultwarden/server:latest
     container_name: vaultwarden

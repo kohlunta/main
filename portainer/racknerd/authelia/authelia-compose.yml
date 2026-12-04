@@ -1,4 +1,10 @@
 services:
+  # ============================================================
+  # AUTHELIA — Authentication and Access Control
+  # Serves authentication on the external proxy network and exposes
+  # port 9091 to connected containers. Configuration is stored on the
+  # host; the SMTP password is supplied through a file-backed secret.
+  # ============================================================
   authelia:
     image: authelia/authelia:latest
     container_name: authelia

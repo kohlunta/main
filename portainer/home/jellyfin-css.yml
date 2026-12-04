@@ -1,1 +1,7 @@
+# ============================================================
+# JELLYFIN-CSS — Jellyfin Login Configuration
+# Caddy serves a JSON response on port 8099 containing the login
+# disclaimer and custom CSS. The disclaimer links to Authelia SSO;
+# the CSS hides Jellyfin's manual and visual login controls.
+# ============================================================
 {"services":{"jellyfin-css":{"image":"caddy:latest","container_name":"jellyfin-css","command":["caddy","respond","--listen",":8099","--header","Content-Type: application/json; charset=utf-8","--body","{\"LoginDisclaimer\":\"<form action=\\\"https://multimedia.arkasri.com/sso/OID/start/authelia\\\">\\n  <button class=\\\"raised block emby-button button-submit\\\">Sign in with Authelia</button>\\n</form>\",\"CustomCss\":\"#loginPage .manualLoginForm, #loginPage .visualLoginForm, #loginPage .btnForgotPassword, #loginPage .btnQuick { display: none !important; }\",\"SplashscreenEnabled\":false}"],"ports":["8099:8099"],"restart":"unless-stopped"}}}

@@ -1,5 +1,11 @@
-version: '3'
 services:
+  # ============================================================
+  # TRAEFIK — Reverse Proxy and HTTPS Gateway
+  # Listens on ports 80 and 443 and uses the external proxy network.
+  # Loads configuration and certificate storage from the host;
+  # Cloudflare DNS credentials are supplied through an environment
+  # variable for certificate validation. Authelia protects the dashboard.
+  # ============================================================
   traefik:
     image: traefik:latest
     container_name: traefik
@@ -23,13 +29,12 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.traefik.entrypoints=http"
       - "traefik.http.routers.traefik.rule=Host(`traefikmon.argaceve.com`)"
-      - "traefik.http.middlewares.traefik-auth.basicauth.users=admin:$$apr1$$SV3W4a.b$$5FbDULH7fPHKV.7lm8lQS/" #User name and password of Portainer
       - "traefik.http.middlewares.traefik-https-redirect.redirectscheme.scheme=https"
       - "traefik.http.middlewares.sslheader.headers.customrequestheaders.X-Forwarded-Proto=https"
       - "traefik.http.routers.traefik.middlewares=traefik-https-redirect"
       - "traefik.http.routers.traefik-secure.entrypoints=https"
       - "traefik.http.routers.traefik-secure.rule=Host(`traefikmon.argaceve.com`)"
-      - "traefik.http.routers.traefik-secure.middlewares=traefik-auth"
+      - "traefik.http.routers.traefik-secure.middlewares=authelia-forward-auth@file"
       - "traefik.http.routers.traefik-secure.tls=true"
       - "traefik.http.routers.traefik-secure.tls.certresolver=cloudflare"
       - "traefik.http.routers.traefik-secure.tls.domains[0].main=argaceve.com"

@@ -1,5 +1,11 @@
 version: '3'
 services:
+  # ============================================================
+  # CLOUDFLARED — Cloudflare Tunnel Connector
+  # Connects this environment to Cloudflare using the tunnel token
+  # supplied through CLOUDFLARE_TUNNEL_TOKEN. Forces IPv4 for
+  # connections to Cloudflare and disables in-container updates.
+  # ============================================================
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: cloudflared

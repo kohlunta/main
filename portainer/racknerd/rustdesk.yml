@@ -1,4 +1,10 @@
 services:
+  # ============================================================
+  # HBBS — RustDesk Rendezvous Server
+  # Coordinates client discovery and connections. Uses host
+  # networking and shares persistent data with the relay server.
+  # Starts after the HBBr relay container.
+  # ============================================================
   hbbs:
     image: rustdesk/rustdesk-server:latest
     container_name: rustdesk-hbbs
@@ -10,6 +16,11 @@ services:
     depends_on:
       - hbbr
 
+  # ============================================================
+  # HBBR — RustDesk Relay Server
+  # Relays remote-desktop traffic when clients cannot connect
+  # directly. Uses host networking and the shared RustDesk data path.
+  # ============================================================
   hbbr:
     image: rustdesk/rustdesk-server:latest
     container_name: rustdesk-hbbr

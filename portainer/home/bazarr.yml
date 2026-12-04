@@ -2,7 +2,7 @@ networks:
   shared_network:
     name: homenetwork
     external: true
-        
+
 services:
   # ============================================================
   # BAZARR — Subtitle Manager (NOT behind VPN)
@@ -21,8 +21,7 @@ services:
       - TZ=America/Los_Angeles
     volumes:
       - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/bazarr/config:/config
-      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/bazarr/data:/data
-      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia:/media   # library access for subtitles (map /data/ -> /media/ in Bazarr)
+      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/multimedia:/data   # same path as Sonarr/Radarr
     ports:
       - 6767:6767
     restart: unless-stopped

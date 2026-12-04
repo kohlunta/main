@@ -1,5 +1,10 @@
-version: "3.8"
 services:
+  # ============================================================
+  # HEADSCALE — Tailscale Control Server
+  # Runs the control server with configuration and persistent data
+  # stored on the host. Watchtower monitors but does not update it.
+  # Connected to the internal Headscale network and the proxy network.
+  # ============================================================
   headscale:
     image: headscale/headscale:0.29.8
     container_name: headscale
@@ -14,6 +19,11 @@ services:
       - headscale-net
       - proxy
 
+  # ============================================================
+  # HEADSCALE-UI — Headscale Management Interface
+  # Provides a web interface on the Headscale and proxy networks.
+  # Uses the Los Angeles time zone for container processes.
+  # ============================================================
   headscale-ui:
     image: ghcr.io/gurucomputing/headscale-ui:latest
     container_name: headscale-ui
