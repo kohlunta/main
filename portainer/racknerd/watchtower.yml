@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   watchtower:
     image: nickfedor/watchtower:latest
@@ -15,4 +13,3 @@ services:
       - WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL}
       - WATCHTOWER_NOTIFICATION_TITLE_TAG=orion
     command: --schedule "0 0 3 * * 0"
-      

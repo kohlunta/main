@@ -20,7 +20,7 @@ services:
       homenetwork:
         ipv4_address: 10.10.0.2
     ports:
-      - 8080:8080     # qBittorrent Web UI port (mapped here instead of qbittorrent)
+      - 8081:8080     # qBittorrent Web UI port (mapped here instead of qbittorrent)
       - 6881:6881     # qBittorrent torrenting port
       - 6881:6881/udp
       - 9696:9696     # Prowlarr
