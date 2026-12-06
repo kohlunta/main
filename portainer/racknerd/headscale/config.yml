@@ -42,6 +42,9 @@ dns:
     global:
       - 1.1.1.1
       - 9.9.9.9
+    split:
+      arkasri.com:
+        - 10.10.1.12
 
 unix_socket: /var/run/headscale/headscale.sock
 unix_socket_permission: "0770"
