@@ -125,6 +125,8 @@ services:
     environment:
       - LOG_LEVEL=info
       - TZ=America/Los_Angeles
+    volumes:
+      - /srv/dev-disk-by-uuid-b60055ec-d830-4415-9f52-b52012a0f6d3/containers/flaresolverr/config:/config
     restart: unless-stopped
 
 volumes:
