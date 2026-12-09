@@ -14,7 +14,7 @@ services:
     container_name: radarr
     networks:
       shared_network:
-        ipv4_address: 10.10.0.5
+        ipv4_address: 172.20.0.5
     environment:
       - PUID=${PUID}
       - PGID=${PGID}

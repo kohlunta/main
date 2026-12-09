@@ -13,7 +13,7 @@ services:
     container_name: sonarr
     networks:
       shared_network:
-        ipv4_address: 10.10.0.6
+        ipv4_address: 172.20.0.6
     environment:
       - PUID=${PUID}
       - PGID=${PGID}

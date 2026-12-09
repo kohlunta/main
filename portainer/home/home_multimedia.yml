@@ -18,7 +18,7 @@ services:
       - /dev/net/tun:/dev/net/tun
     networks:
       homenetwork:
-        ipv4_address: 10.10.0.2
+        ipv4_address: 172.20.0.2
     ports:
       - 8081:8080     # qBittorrent Web UI port (mapped here instead of qbittorrent)
       - 6881:6881     # qBittorrent torrenting port

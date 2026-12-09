@@ -28,7 +28,7 @@ services:
     container_name: seerr
     networks:
       shared_network:
-        ipv4_address: 10.10.0.4
+        ipv4_address: 172.20.0.4
     environment:
       - LOG_LEVEL=info
       - TZ=America/Los_Angeles

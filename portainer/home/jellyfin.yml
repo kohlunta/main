@@ -15,7 +15,7 @@ services:
     hostname: jellyfin
     networks:
       shared_network:
-        ipv4_address: 10.10.0.3
+        ipv4_address: 172.20.0.3
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
