@@ -201,6 +201,9 @@ access_control:
 
 session:
   secret: "f3b8712298a8b3013ca770afbae113fcd7088b1026eaec6e9cf9a30b5714c435"
+  inactivity: '15m'   # log out after 15 min of no activity
+  expiration: '1h'    # log out after 1 hour regardless
+  remember_me: -1   # disables the "Remember me" checkbox
   cookies:
     - domain: argaceve.com
       authelia_url: "https://authelia.argaceve.com"
